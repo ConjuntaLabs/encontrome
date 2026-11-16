@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha área · encontro.me</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#4A15BD"><link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/panel.css">
+</head>
+<body class="app">
+<header class="app-top">
+  <img src="/img/logo-white.svg" alt="encontro.me" class="app-logo"><span class="app-badge">minha área</span>
+  <span class="spacer"></span>
+  <span class="who" id="who"></span>
+  <a class="voltar" href="/">Ver site</a>
+  <a class="sair" id="sair">Sair</a>
+</header>
+<div class="app-wrap">
+  <aside class="app-side"><nav>
+    <a data-view="inicio" class="active"><span class="ic">🏠</span> Início</a>
+    <a data-view="perfil"><span class="ic">👤</span> Meu perfil</a>
+    <a data-view="feed"><span class="ic">📣</span> Feed</a>
+    <a data-view="escambo"><span class="ic">🤝</span> Escambo</a>
+    <a data-view="divulgacao"><span class="ic">📢</span> Divulgação</a>
+    <a data-view="mural"><span class="ic">📌</span> Mural</a>
+    <a data-view="agenda"><span class="ic">📆</span> Agenda <span class="pill" id="pAgenda" style="display:none"></span></a>
+    <a data-view="conta"><span class="ic">⚙️</span> Conta</a>
+  </nav></aside>
+  <main class="app-main">
+    <div id="pendente" style="display:none" class="panel" style="border-color:#ffd9a8"></div>
+
+    <section class="view on" id="view-inicio">
+      <h1>Olá, <span id="primeiroNome">participante</span> 💜</h1>
+      <p class="sub">Sua área na comunidade encontro.me.</p>
+      <div class="cards" id="kpis"></div>
+      <div class="panel"><h2>Seu perfil público</h2><p class="hint">É assim que você aparece no diretório.</p><div id="perfilPreview"></div></div>
+    </section>
+
+    <section class="view" id="view-perfil">
+      <h1>Meu perfil</h1><p class="sub">Edite como seu negócio aparece no diretório e no perfil público.</p>
+      <div class="panel"><form id="formPerfil">
+        <div class="grid2"><div class="field"><label>Seu nome</label><input name="nome"></div><div class="field"><label>Empresa / marca</label><input name="empresa"></div></div>
+        <div class="grid2"><div class="field"><label>Categoria</label><input name="categoria"></div><div class="field"><label>Cidade</label><input name="cidade"></div></div>
+        <div class="grid2"><div class="field"><label>Instagram</label><input name="instagram"></div><div class="field"><label>WhatsApp</label><input name="whatsapp"></div></div>
+        <div class="field"><label>Sobre</label><textarea name="descricao"></textarea></div>
+        <div class="field"><label>Benefício para a comunidade</label><input name="beneficio"></div>
+        <div class="field"><label>Cor do card (0 a 4)</label><input name="tone" type="number" min="0" max="4" style="max-width:120px"></div>
+        <button class="b" type="submit">Salvar perfil</button>
+      </form></div>
+    </section>
+
+    <section class="view" id="view-feed">
+      <h1>Feed</h1><p class="sub">Compartilhe novidades, conquistas e pedidos com a comunidade.</p>
+      <div class="panel"><div class="field"><label>Nova publicação</label><textarea id="novoPost" placeholder="O que está acontecendo no seu negócio?"></textarea></div><button class="b" id="pubPost">Publicar</button></div>
+      <div class="panel"><h2>Feed da comunidade</h2><p class="hint">O que as participantes estão publicando agora.</p><div id="feedComunidade"></div></div>
+      <div class="panel"><h2>Minhas publicações</h2><div id="listaFeed"></div></div>
+    </section>
+
+    <section class="view" id="view-escambo">
+      <h1>Escambo</h1><p class="sub">Ofereço × Procuro — a comunidade conecta as trocas.</p>
+      <div class="panel"><h2>Escambos da comunidade</h2><p class="hint">Trocas abertas pelas participantes. Combine direto com elas.</p><div id="escamboComunidade"></div></div>
+      <div class="panel"><div class="row-between"><h2>Minhas trocas</h2><button class="b sm" id="novoEscambo">+ Nova troca</button></div><div id="listaEscambo" style="margin-top:1rem"></div></div>
+    </section>
+
+    <section class="view" id="view-divulgacao">
+      <h1>Divulgação mútua</h1><p class="sub">Cadastre seu Instagram, serviço e material. O sistema organiza duplas.</p>
+      <div class="row-between"><div></div><button class="b sm" id="novoDiv">+ Novo pedido</button></div>
+      <div class="panel" style="margin-top:1rem"><div id="listaDiv"></div></div>
+    </section>
+
+    <section class="view" id="view-mural">
+      <h1>Mural</h1><p class="sub">Procuro · Indico · Faço parceria.</p>
+      <div class="row-between"><div></div><button class="b sm" id="novoMural">+ Novo recado</button></div>
+      <div class="panel" style="margin-top:1rem"><div id="listaMural"></div></div>
+    </section>
+
+    <section class="view" id="view-agenda">
+      <h1>Agenda</h1><p class="sub">Ofereça seus serviços e receba agendamentos — com preço especial pra membros do grupo.</p>
+      <div class="panel" id="linkBox" style="display:none">
+        <h2>Seu link de agendamento</h2>
+        <p class="hint">Compartilhe este link nas suas redes e no WhatsApp. Qualquer pessoa pode agendar; membros da comunidade pagam o preço especial automaticamente.</p>
+        <div class="link-row"><input id="linkUrl" readonly><button class="b ghost sm" id="linkAbrir">Abrir</button><button class="b ghost sm" id="linkCopiar">Copiar</button><button class="b peach sm" id="linkWhats">WhatsApp</button></div>
+      </div>
+      <div class="panel"><form id="formAgendaCfg">
+        <label style="display:flex;align-items:center;gap:.5rem;font-weight:700;color:var(--roxo-deep);margin-bottom:1rem"><input type="checkbox" name="agenda_ativa" style="width:auto">Aceitar agendamentos pelo meu perfil público</label>
+        <div class="field"><label>Dias que atendo</label><div id="diasBox" style="display:flex;flex-wrap:wrap;gap:.5rem"></div></div>
+        <div class="field"><label>Horários disponíveis (separados por vírgula)</label><input name="agenda_horarios" placeholder="09:00, 10:00, 14:00"></div>
+        <div class="field"><label>Recado no agendamento (opcional)</label><input name="agenda_aviso" placeholder="Ex.: Confirmo por WhatsApp em até 2h"></div>
+        <button class="b" type="submit">Salvar agenda</button>
+      </form></div>
+
+      <div class="panel"><div class="row-between"><div><h2>Meus serviços</h2><p class="hint">Defina o valor e, se quiser, um valor menor pra membros.</p></div><button class="b sm" id="novoServico">+ Novo serviço</button></div>
+        <div id="listaServicos" style="margin-top:1rem"></div></div>
+
+      <div class="panel"><h2>Agendamentos recebidos</h2><div id="listaAgend"></div></div>
+    </section>
+
+    <section class="view" id="view-conta">
+      <h1>Conta</h1><p class="sub">Troque sua senha.</p>
+      <div class="panel" style="max-width:460px"><form id="formSenha">
+        <div class="field"><label>Senha atual</label><input type="password" name="atual" required></div>
+        <div class="field"><label>Nova senha</label><input type="password" name="nova" minlength="6" required></div>
+        <button class="b" type="submit">Trocar senha</button>
+      </form></div>
+    </section>
+  </main>
+</div>
+<script src="/js/app.js"></script>
+<script>
+(async function () {
+  const { api, esc, el, toast, modal, campos, tabs, badge } = window.A;
+  document.getElementById('sair').onclick = window.A.logout;
+  const me = await window.A.guard(['membro']);
+  document.getElementById('who').textContent = me.nome;
+  document.getElementById('primeiroNome').textContent = (me.nome || '').split(' ')[0];
+  if (me.status === 'pendente') { const p = document.getElementById('pendente'); p.style.display = 'block'; p.innerHTML = '<h2>⏳ Cadastro em análise</h2><p class="hint">Seu perfil ainda não está público. Assim que a equipe aprovar, ele entra no diretório e no feed. Você já pode preencher tudo aqui.</p>'; }
+
+  async function carregarResumo() {
+    const r = await api('/api/membro/resumo'); const p = r.perfil;
+    document.getElementById('kpis').innerHTML =
+      `<div class="kpi"><div class="n">${r.feed}</div><div class="l">publicações no feed</div></div>
+       <div class="kpi"><div class="n">${r.escambo}</div><div class="l">trocas de escambo</div></div>
+       <div class="kpi"><div class="n">${r.divulgacao}</div><div class="l">pedidos de divulgação</div></div>
+       <div class="kpi"><div class="n">${r.mural}</div><div class="l">recados no mural</div></div>`;
+    document.getElementById('perfilPreview').innerHTML =
+      `<p><b>${esc(p.empresa)}</b> — ${esc(p.categoria)} · 📍 ${esc(p.cidade || '—')}</p>
+       <p style="color:var(--ink-soft);margin:.4rem 0">${esc(p.descricao || 'Sem descrição ainda.')}</p>
+       <p>${p.beneficio ? '🎁 ' + esc(p.beneficio) : ''}</p>
+       <p style="margin-top:.6rem">${p.visivel ? badge('no diretório', 'ok') : badge('aguardando aprovação', 'wait')} ${p.slug ? '· <a href="/participantes/' + esc(p.slug) + '" target="_blank">ver página →</a>' : ''}</p>`;
+  }
+
+  async function carregarPerfil() { const p = await api('/api/membro/perfil'); const f = document.getElementById('formPerfil'); ['nome','empresa','categoria','cidade','instagram','whatsapp','descricao','beneficio','tone'].forEach(k => { if (f[k]) f[k].value = p[k] == null ? '' : p[k]; }); }
+  document.getElementById('formPerfil').addEventListener('submit', async e => { e.preventDefault(); try { await api('/api/membro/perfil', { method:'PUT', body: JSON.stringify(campos(e.target)) }); toast('Perfil salvo 💜'); } catch (err) { toast(err.erro || 'Erro', true); } });
+
+  /* FEED */
+  async function carregarFeed() {
+    const list = await api('/api/membro/feed'); const box = document.getElementById('listaFeed');
+    box.innerHTML = list.length ? '' : '<p class="empty">Você ainda não publicou nada.</p>';
+    list.forEach(p => { const d = el('div', 'panel'); d.style.margin = '0 0 .8rem'; d.innerHTML = `<div class="row-between"><small>${esc(p.status === 'pendente' ? '⏳ em análise' : '✓ publicado')}</small><button class="b danger sm" data-del="${p.id}">Excluir</button></div><p style="margin-top:.4rem">${esc(p.texto)}</p>`; box.appendChild(d); });
+    box.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { await api('/api/membro/feed/' + b.dataset.del, { method:'DELETE' }); toast('Publicação excluída'); carregarFeed(); });
+  }
+  async function publicar() { const t = document.getElementById('novoPost').value.trim(); if (!t) return; await api('/api/membro/feed', { method:'POST', body: JSON.stringify({ texto: t }) }); document.getElementById('novoPost').value = ''; toast('Publicado 💜'); carregarFeed(); carregarFeedComunidade(); }
+  document.getElementById('pubPost').onclick = publicar;
+
+  /* ESCAMBO */
+  async function carregarEscambo() {
+    const list = await api('/api/membro/escambo'); const box = document.getElementById('listaEscambo');
+    box.innerHTML = list.length ? '<table class="data"><thead><tr><th>Ofereço</th><th>Procuro</th><th>Status</th><th></th></tr></thead><tbody></tbody></table>' : '<p class="empty">Nenhuma troca cadastrada.</p>';
+    const tb = box.querySelector('tbody');
+    list.forEach(x => { const tr = el('tr', null, `<td>${esc(x.ofereco)}</td><td>${esc(x.procuro)}</td><td>${badge(x.status, x.status==='aberto'?'ok':'off')}</td><td class="acts"><button class="b danger sm" data-del="${x.id}">×</button></td>`); tb.appendChild(tr); });
+    box.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { await api('/api/membro/escambo/' + b.dataset.del, { method:'DELETE' }); carregarEscambo(); });
+  }
+  document.getElementById('novoEscambo').onclick = () => modal.open('Nova troca de escambo', '<div class="field"><label>Ofereço</label><input name="ofereco"></div><div class="field"><label>Procuro</label><input name="procuro"></div>', async body => { const c = campos(body); if (!c.ofereco || !c.procuro) throw { erro:'Preencha os dois campos' }; await api('/api/membro/escambo', { method:'POST', body: JSON.stringify(c) }); toast('Troca cadastrada'); carregarEscambo(); carregarEscamboComunidade(); });
+
+  /* DIVULGAÇÃO */
+  async function carregarDiv() {
+    const list = await api('/api/membro/divulgacao'); const box = document.getElementById('listaDiv');
+    box.innerHTML = list.length ? '<table class="data"><thead><tr><th>Instagram</th><th>Serviço</th><th>Status</th><th></th></tr></thead><tbody></tbody></table>' : '<p class="empty">Nenhum pedido ainda.</p>';
+    const tb = box.querySelector('tbody');
+    list.forEach(x => { const tr = el('tr', null, `<td>${esc(x.instagram)}</td><td>${esc(x.servico||'—')}</td><td>${badge(x.status,'info')}</td><td class="acts"><button class="b danger sm" data-del="${x.id}">×</button></td>`); tb.appendChild(tr); });
+    box.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { await api('/api/membro/divulgacao/' + b.dataset.del, { method:'DELETE' }); carregarDiv(); });
+  }
+  document.getElementById('novoDiv').onclick = () => modal.open('Pedido de divulgação', '<div class="field"><label>Instagram</label><input name="instagram" placeholder="@suamarca"></div><div class="field"><label>Serviço</label><input name="servico"></div><div class="field"><label>Material (link)</label><input name="material"></div>', async body => { const c = campos(body); if (!c.instagram) throw { erro:'Informe o Instagram' }; await api('/api/membro/divulgacao', { method:'POST', body: JSON.stringify(c) }); toast('Cadastrado'); carregarDiv(); });
+
+  /* MURAL */
+  async function carregarMural() {
+    const list = await api('/api/membro/mural'); const box = document.getElementById('listaMural');
+    box.innerHTML = list.length ? '' : '<p class="empty">Nenhum recado ainda.</p>';
+    list.forEach(x => { const d = el('div', 'panel'); d.style.margin='0 0 .7rem'; d.innerHTML = `<div class="row-between"><span>${badge(x.tipo,'info')} ${x.status==='pendente'?badge('em análise','wait'):''}</span><button class="b danger sm" data-del="${x.id}">×</button></div><p style="margin-top:.4rem">${esc(x.texto)}</p>`; box.appendChild(d); });
+    box.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { await api('/api/membro/mural/' + b.dataset.del, { method:'DELETE' }); carregarMural(); });
+  }
+  document.getElementById('novoMural').onclick = () => modal.open('Novo recado no mural', '<div class="field"><label>Tipo</label><select name="tipo"><option value="procuro">Procuro</option><option value="indico">Indico</option><option value="parceria">Faço parceria</option></select></div><div class="field"><label>Texto</label><textarea name="texto"></textarea></div>', async body => { const c = campos(body); if (!c.texto) throw { erro:'Escreva o recado' }; await api('/api/membro/mural', { method:'POST', body: JSON.stringify(c) }); toast('Recado enviado'); carregarMural(); });
+
+  /* CONTA */
+  document.getElementById('formSenha').addEventListener('submit', async e => { e.preventDefault(); try { await api('/api/conta/senha', { method:'PUT', body: JSON.stringify(campos(e.target)) }); toast('Senha trocada'); e.target.reset(); } catch (err) { toast(err.erro || 'Erro', true); } });
+
+  /* AGENDA */
+  const fmt = v => 'R$ ' + Number(v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const brData = iso => { const p = String(iso).split('-'); return p.length === 3 ? `${p[2]}/${p[1]}/${p[0].slice(2)}` : iso; };
+  const DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+  async function carregarAgenda() {
+    const cfg = await api('/api/membro/agenda-config'); const f = document.getElementById('formAgendaCfg');
+    f.agenda_ativa.checked = !!cfg.agenda_ativa; f.agenda_horarios.value = cfg.agenda_horarios || ''; f.agenda_aviso.value = cfg.agenda_aviso || '';
+    // link de agendamento compartilhável
+    const slug = (me.participante || {}).slug || '';
+    const url = location.origin + '/agendar/' + slug;
+    document.getElementById('linkUrl').value = url;
+    document.getElementById('linkBox').style.display = cfg.agenda_ativa ? 'block' : 'none';
+    document.getElementById('linkAbrir').onclick = () => window.open(url, '_blank');
+    document.getElementById('linkCopiar').onclick = async () => { try { await navigator.clipboard.writeText(url); toast('Link copiado 💜'); } catch { prompt('Copie o link:', url); } };
+    document.getElementById('linkWhats').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent('Agende um horário comigo 💜 ' + url), '_blank');
+    const dias = String(cfg.agenda_dias || '').split(',').map(s => s.trim()).filter(Boolean);
+    document.getElementById('diasBox').innerHTML = DIAS.map((d, i) => `<label class="badge ${dias.includes(String(i)) ? 'ok' : 'off'}" style="cursor:pointer;padding:.4rem .75rem"><input type="checkbox" value="${i}" ${dias.includes(String(i)) ? 'checked' : ''} style="display:none">${d}</label>`).join('');
+    document.querySelectorAll('#diasBox label input').forEach(c => c.addEventListener('change', e => { e.target.closest('label').className = 'badge ' + (e.target.checked ? 'ok' : 'off'); }));
+    carregarServicos(); carregarAgendamentos();
+  }
+  document.getElementById('formAgendaCfg').addEventListener('submit', async e => {
+    e.preventDefault();
+    const dias = [...document.querySelectorAll('#diasBox label input:checked')].map(c => c.value).join(',');
+    const c = { agenda_ativa: e.target.agenda_ativa.checked ? 1 : 0, agenda_dias: dias, agenda_horarios: e.target.agenda_horarios.value, agenda_aviso: e.target.agenda_aviso.value };
+    try { await api('/api/membro/agenda-config', { method: 'PUT', body: JSON.stringify(c) }); toast('Agenda salva 💜'); document.getElementById('linkBox').style.display = c.agenda_ativa ? 'block' : 'none'; } catch (err) { toast(err.erro || 'Erro', true); }
+  });
+  async function carregarServicos() {
+    const list = await api('/api/membro/servicos'); const box = document.getElementById('listaServicos');
+    box.innerHTML = list.length ? '<table class="data"><thead><tr><th>Serviço</th><th>Duração</th><th>Preço</th><th>Membro</th><th>Ativo</th><th></th></tr></thead><tbody></tbody></table>' : '<p class="empty">Nenhum serviço ainda. Adicione o primeiro.</p>';
+    const tb = box.querySelector('tbody');
+    list.forEach(s => { const tr = el('tr', null, `<td><b>${esc(s.nome)}</b></td><td>${s.duracao_min} min</td><td>${fmt(s.preco)}</td><td>${s.preco_membro != null ? fmt(s.preco_membro) : '—'}</td><td>${s.ativo ? badge('ativo', 'ok') : badge('off', 'off')}</td><td class="acts"><button class="b ghost sm" data-ed="${s.id}">Editar</button><button class="b danger sm" data-del="${s.id}">×</button></td>`); tb && tb.appendChild(tr); });
+    box.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => servModal(list.find(x => x.id == b.dataset.ed)));
+    box.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { await api('/api/membro/servicos/' + b.dataset.del, { method: 'DELETE' }); carregarServicos(); });
+  }
+  function servModal(obj) {
+    const v = k => obj ? (obj[k] == null ? '' : obj[k]) : '';
+    modal.open((obj ? 'Editar' : 'Novo') + ' serviço',
+      `<div class="field"><label>Nome do serviço</label><input name="nome" value="${esc(v('nome'))}" placeholder="Ex.: Manicure completa"></div>
+       <div class="field"><label>Descrição (opcional)</label><input name="descricao" value="${esc(v('descricao'))}"></div>
+       <div class="grid2"><div class="field"><label>Duração (min)</label><input name="duracao_min" type="number" min="10" step="5" value="${v('duracao_min') || 60}"></div><div class="field"><label>Preço (R$)</label><input name="preco" type="number" step="0.01" min="0" value="${v('preco')}"></div></div>
+       <div class="grid2"><div class="field"><label>Preço pra membros (R$, deixe vazio = sem desconto)</label><input name="preco_membro" type="number" step="0.01" min="0" value="${v('preco_membro')}"></div><div class="field" style="display:flex;align-items:flex-end"><label style="margin:0"><input type="checkbox" name="ativo" ${(!obj || obj.ativo) ? 'checked' : ''} style="width:auto;margin-right:.4rem">Ativo</label></div></div>`,
+      async body => { const c = campos(body); if (!String(c.nome || '').trim()) throw { erro: 'Informe o nome do serviço' }; if (obj) await api('/api/membro/servicos/' + obj.id, { method: 'PUT', body: JSON.stringify(c) }); else await api('/api/membro/servicos', { method: 'POST', body: JSON.stringify(c) }); toast('Serviço salvo 💜'); carregarServicos(); });
+  }
+  document.getElementById('novoServico').onclick = () => servModal(null);
+  async function carregarAgendamentos() {
+    const list = await api('/api/membro/agendamentos'); const box = document.getElementById('listaAgend');
+    const pend = list.filter(a => a.status === 'pendente').length; const pill = document.getElementById('pAgenda');
+    if (pend > 0) { pill.textContent = pend; pill.style.display = ''; } else pill.style.display = 'none';
+    box.innerHTML = list.length ? '<table class="data"><thead><tr><th>Quando</th><th>Serviço</th><th>Cliente</th><th>Valor</th><th>Status</th><th></th></tr></thead><tbody></tbody></table>' : '<p class="empty">Nenhum agendamento ainda.</p>';
+    const tb = box.querySelector('tbody');
+    const St = s => s === 'confirmado' ? badge('confirmado', 'ok') : s === 'pendente' ? badge('pendente', 'wait') : s === 'cancelado' ? badge('cancelado', 'off') : badge('concluído', 'info');
+    list.forEach(a => {
+      let acts = '';
+      if (a.status === 'pendente') acts = `<button class="b sm" data-ok="${a.id}">Confirmar</button><button class="b danger sm" data-no="${a.id}">Recusar</button>`;
+      else if (a.status === 'confirmado') acts = `<button class="b ghost sm" data-done="${a.id}">Concluir</button><button class="b danger sm" data-no="${a.id}">Cancelar</button>`;
+      const tr = el('tr', null, `<td><b>${brData(a.data)}</b> ${esc(a.hora)}</td><td>${esc(a.servico_nome)}</td><td>${esc(a.cliente_nome)}${a.membro ? ' ' + badge('membro', 'info') : ''}${a.cliente_whatsapp ? '<br><small>' + esc(a.cliente_whatsapp) + '</small>' : ''}</td><td>${fmt(a.preco_aplicado)}</td><td>${St(a.status)}</td><td class="acts">${acts}</td>`);
+      tb && tb.appendChild(tr);
+    });
+    const act = (attr, st, msg) => box.querySelectorAll('[data-' + attr + ']').forEach(b => b.onclick = async () => { await api('/api/membro/agendamentos/' + b.dataset[attr] + '/status', { method: 'POST', body: JSON.stringify({ status: st }) }); toast(msg); carregarAgendamentos(); });
+    act('ok', 'confirmado', 'Confirmado ✅'); act('no', 'cancelado', 'Cancelado'); act('done', 'concluido', 'Concluído 💜');
+  }
+
+  /* visão da comunidade (feed + escambos) */
+  const TONES = ['linear-gradient(135deg,#5a22d6,#401970)', 'linear-gradient(135deg,#C9B8F0,#4A15BD)', 'linear-gradient(135deg,#F2A15E,#4A15BD)', 'linear-gradient(135deg,#7c4ad6,#401970)', 'linear-gradient(135deg,#f7b377,#4A15BD)'];
+  const TONE = i => TONES[((+i || 0) % 5 + 5) % 5];
+  const iniciais = n => String(n || '').split('·')[0].trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || '·';
+  const quando = iso => { if (!iso) return ''; const t = Date.parse(String(iso).replace(' ', 'T') + 'Z'); if (!t) return ''; const s = (Date.now() - t) / 1000; if (s < 90) return 'agora'; if (s < 3600) return 'há ' + Math.round(s / 60) + ' min'; if (s < 86400) return 'há ' + Math.round(s / 3600) + ' h'; const d = Math.round(s / 86400); return d === 1 ? 'ontem' : 'há ' + d + ' dias'; };
+  async function carregarFeedComunidade() {
+    const list = await api('/api/membro/feed-comunidade'); const box = document.getElementById('feedComunidade');
+    box.innerHTML = list.length ? '' : '<p class="empty">Nada publicado ainda.</p>';
+    list.forEach(p => { const d = el('article', 'c-post'); d.innerHTML = `<div class="c-head"><div class="c-av" style="background:${TONE(p.tone)}">${iniciais(p.autor_nome)}</div><div><b>${esc(p.autor_nome || 'Comunidade')}</b><small>${quando(p.criado_em)}${p.meu ? ' · você' : ''}</small></div></div><p>${esc(p.texto)}</p><div class="c-acts"><button class="c-like${p.curtido ? ' on' : ''}" data-post="${p.id}">❤️ <span>${p.curtidas}</span></button><span>💬 ${p.comentarios}</span></div>`; box.appendChild(d); });
+    box.querySelectorAll('.c-like').forEach(b => b.onclick = async () => { try { const d = await api('/api/public/feed/' + b.dataset.post + '/like', { method: 'POST', body: '{}' }); b.querySelector('span').textContent = d.likes; b.classList.toggle('on', d.curtido); } catch {} });
+  }
+  async function carregarEscamboComunidade() {
+    const list = await api('/api/membro/escambo-comunidade'); const box = document.getElementById('escamboComunidade');
+    box.innerHTML = list.length ? '<table class="data"><thead><tr><th>Empreendedora</th><th>Oferece</th><th>Procura</th><th></th></tr></thead><tbody></tbody></table>' : '<p class="empty">Nenhuma troca aberta no momento.</p>';
+    const tb = box.querySelector('tbody');
+    list.forEach(e => { const wa = e.whatsapp ? `<a class="b ghost sm" href="https://wa.me/55${String(e.whatsapp).replace(/\D/g, '')}" target="_blank" rel="noopener">WhatsApp</a>` : ''; const tr = el('tr', null, `<td><b>${esc(e.empresa)}</b>${e.meu ? ' ' + badge('você', 'info') : ''}<br><small>${esc(e.nome)}</small></td><td>${esc(e.ofereco)}</td><td>${esc(e.procuro)}</td><td class="acts"><a class="b ghost sm" href="/participantes/${esc(e.slug)}" target="_blank" rel="noopener">Perfil</a>${wa}</td>`); tb && tb.appendChild(tr); });
+  }
+
+  const loaders = { inicio: carregarResumo, perfil: carregarPerfil, feed: () => { carregarFeed(); carregarFeedComunidade(); }, escambo: () => { carregarEscambo(); carregarEscamboComunidade(); }, divulgacao: carregarDiv, mural: carregarMural, agenda: carregarAgenda, conta: () => {} };
+  tabs(id => { if (loaders[id]) loaders[id](); });
+  carregarAgendamentos(); // atualiza o selo de pendentes já na carga
+})();
+</script>
+</body>
+</html>

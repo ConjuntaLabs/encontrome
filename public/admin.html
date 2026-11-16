@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel · encontro.me</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#4A15BD"><link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/panel.css">
+</head>
+<body class="app">
+<header class="app-top">
+  <img src="/img/logo-white.svg" alt="encontro.me" class="app-logo"><span class="app-badge">painel</span>
+  <span class="spacer"></span><span class="who" id="who"></span>
+  <a class="voltar" href="/">Ver site</a><a class="voltar" id="linkSuper" href="/superadmin" style="display:none">Superadmin</a><a class="sair" id="sair">Sair</a>
+</header>
+<div class="app-wrap">
+  <aside class="app-side"><nav>
+    <a data-view="resumo" class="active"><span class="ic">📊</span> Resumo</a>
+    <a data-view="membros"><span class="ic">👥</span> Membros <span class="pill" id="pMemb" style="display:none"></span></a>
+    <a data-view="participantes"><span class="ic">🧑‍💼</span> Participantes</a>
+    <a data-view="lugares"><span class="ic">📍</span> Lugares</a>
+    <a data-view="eventos"><span class="ic">📅</span> Eventos</a>
+    <a data-view="vitrine"><span class="ic">✨</span> Vitrine</a>
+    <a data-view="blog"><span class="ic">📝</span> Blog</a>
+    <a data-view="mural"><span class="ic">📌</span> Mural</a>
+    <a data-view="conexoes"><span class="ic">🕸️</span> Conexões</a>
+    <a data-view="moderacao"><span class="ic">🛡️</span> Moderação <span class="pill" id="pMod" style="display:none"></span></a>
+    <a data-view="leads"><span class="ic">📨</span> Leads <span class="pill" id="pLead" style="display:none"></span></a>
+  </nav></aside>
+  <main class="app-main">
+    <section class="view on" id="view-resumo"><h1>Resumo</h1><p class="sub">Visão geral da comunidade.</p><div class="cards" id="kpis"></div></section>
+    <section class="view" id="view-membros"><h1>Membros</h1><p class="sub">Aprove novas participantes e gerencie as contas.</p><div class="panel" id="boxMembros"></div></section>
+    <section class="view" id="view-participantes"><div class="row-between"><div><h1>Participantes</h1><p class="sub">Diretório de negócios.</p></div><button class="b" id="addParticipantes">+ Novo</button></div><div class="panel" id="boxParticipantes"></div></section>
+    <section class="view" id="view-lugares"><div class="row-between"><div><h1>Lugares</h1><p class="sub">Espaços parceiros.</p></div><button class="b" id="addLugares">+ Novo</button></div><div class="panel" id="boxLugares"></div></section>
+    <section class="view" id="view-eventos"><div class="row-between"><div><h1>Eventos</h1><p class="sub">Agenda da comunidade.</p></div><button class="b" id="addEventos">+ Novo</button></div><div class="panel" id="boxEventos"></div></section>
+    <section class="view" id="view-vitrine"><div class="row-between"><div><h1>Vitrine</h1><p class="sub">Ofertas do mês no carrossel.</p></div><button class="b" id="addVitrine">+ Nova</button></div><div class="panel" id="boxVitrine"></div></section>
+    <section class="view" id="view-blog"><div class="row-between"><div><h1>Blog</h1><p class="sub">Artigos do site.</p></div><button class="b" id="addBlog">+ Novo</button></div><div class="panel" id="boxBlog"></div></section>
+    <section class="view" id="view-mural"><div class="row-between"><div><h1>Mural</h1><p class="sub">Procuro · Indico · Parceria.</p></div><button class="b" id="addMural">+ Novo</button></div><div class="panel" id="boxMural"></div></section>
+    <section class="view" id="view-conexoes"><div class="row-between"><div><h1>Conexões</h1><p class="sub">Relações que alimentam o Mapa das Conexões.</p></div><button class="b" id="addConexoes">+ Nova</button></div><div class="panel" id="boxConexoes"></div></section>
+    <section class="view" id="view-moderacao"><h1>Moderação</h1><p class="sub">Publicações das participantes. Oculte o que não deve aparecer.</p><div id="boxMod"></div></section>
+    <section class="view" id="view-leads"><div class="row-between"><div><h1>Leads</h1><p class="sub">Interessadas que chegaram pelo site.</p></div><button class="b ghost sm" id="lerLeads">Marcar como vistos</button></div><div class="panel" id="boxLeads"></div></section>
+  </main>
+</div>
+<script src="/js/app.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

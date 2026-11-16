@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /superadmin
+Disallow: /painel
+Disallow: /entrar
+Disallow: /cadastro

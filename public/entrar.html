@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrar · encontro.me</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#4A15BD"><link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/panel.css">
+</head>
+<body class="auth">
+<a href="/" class="auth-back">← voltar ao site</a>
+<div class="auth-card">
+  <div class="brand"><img src="/img/logo.svg" alt="encontro.me" class="auth-logo"></div>
+  <h1>Bem-vinda de volta 💜</h1>
+  <p class="lead">Entre para acessar sua área na comunidade.</p>
+  <form id="f">
+    <div class="field"><label>E-mail</label><input type="email" name="email" autocomplete="email" required></div>
+    <div class="field"><label>Senha</label><input type="password" name="senha" autocomplete="current-password" required></div>
+    <button class="b" type="submit">Entrar</button>
+    <p class="auth-note" id="note" role="status"></p>
+  </form>
+  <p class="alt">Ainda não faz parte? <a href="/cadastro">Quero fazer parte</a></p>
+</div>
+<script>
+const note = document.getElementById('note');
+const dest = p => p === 'superadmin' ? '/superadmin' : p === 'admin' ? '/admin' : '/painel';
+document.getElementById('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  note.className = 'auth-note'; note.textContent = 'Entrando...';
+  const b = new FormData(e.target);
+  try {
+    const r = await fetch('/api/auth/login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ email:b.get('email'), senha:b.get('senha') }) });
+    const d = await r.json();
+    if (!r.ok) throw d;
+    try { localStorage.setItem('enc_token', d.token); } catch(e){}
+    const r2 = new URLSearchParams(location.search).get('r');
+    location.href = r2 || dest(d.papel);
+  } catch (err) { note.className = 'auth-note err'; note.textContent = err.erro || 'Não foi possível entrar.'; }
+});
+try { if (localStorage.getItem('enc_token')) { /* já logada: segue p/ me */
+  fetch('/api/auth/me',{headers:{Authorization:'Bearer '+localStorage.getItem('enc_token')}}).then(r=>r.ok?r.json():null).then(d=>{ if(d) location.href=dest(d.papel); });
+} } catch(e){}
+</script>
+<script defer src="/js/pwa.js"></script>
+</body>
+</html>

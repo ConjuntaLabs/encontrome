@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quero fazer parte · encontro.me</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#4A15BD"><link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/panel.css">
+</head>
+<body class="auth">
+<a href="/" class="auth-back">← voltar ao site</a>
+<div class="auth-card">
+  <div class="brand"><img src="/img/logo.svg" alt="encontro.me" class="auth-logo"></div>
+  <h1>Faça parte da comunidade</h1>
+  <p class="lead">Crie sua conta de participante. Depois da aprovação, seu perfil entra no diretório.</p>
+  <form id="f">
+    <div class="grid2">
+      <div class="field"><label>Seu nome</label><input name="nome" required></div>
+      <div class="field"><label>Empresa / marca</label><input name="empresa" required></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Categoria</label>
+        <select name="categoria"><option>Moda</option><option>Beleza</option><option>Alimentação</option><option>Saúde</option><option>Imóveis</option><option>Marketing</option><option>Artesanato</option><option selected>Serviços</option><option>Educação</option></select></div>
+      <div class="field"><label>Cidade</label><input name="cidade" placeholder="Cidade · UF"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Instagram</label><input name="instagram" placeholder="@suamarca"></div>
+      <div class="field"><label>WhatsApp</label><input name="whatsapp" placeholder="(11) 90000-0000"></div>
+    </div>
+    <div class="field"><label>Sobre seu negócio</label><textarea name="descricao" placeholder="Conte em poucas linhas o que você faz."></textarea></div>
+    <div class="field"><label>Benefício para a comunidade</label><input name="beneficio" placeholder="Ex.: 10% de desconto para associadas"></div>
+    <hr style="border:none;border-top:1px solid #eee;margin:.6rem 0 1rem">
+    <div class="grid2">
+      <div class="field"><label>E-mail</label><input type="email" name="email" autocomplete="email" required></div>
+      <div class="field"><label>Senha</label><input type="password" name="senha" autocomplete="new-password" minlength="6" required></div>
+    </div>
+    <button class="b" type="submit">Criar minha conta</button>
+    <p class="auth-note" id="note" role="status"></p>
+  </form>
+  <p class="alt">Já tem conta? <a href="/entrar">Entrar</a></p>
+</div>
+<script>
+const note = document.getElementById('note');
+document.getElementById('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  note.className = 'auth-note'; note.textContent = 'Criando sua conta...';
+  const fd = new FormData(e.target), body = Object.fromEntries(fd.entries());
+  try {
+    const r = await fetch('/api/auth/cadastro', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+    const d = await r.json(); if (!r.ok) throw d;
+    try { localStorage.setItem('enc_token', d.token); } catch(e){}
+    note.className = 'auth-note ok'; note.textContent = 'Conta criada! Redirecionando...';
+    setTimeout(() => location.href = '/painel', 700);
+  } catch (err) { note.className = 'auth-note err'; note.textContent = err.erro || 'Não foi possível criar a conta.'; }
+});
+</script>
+<script defer src="/js/pwa.js"></script>
+</body>
+</html>

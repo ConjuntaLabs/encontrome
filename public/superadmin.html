@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Superadmin · encontro.me</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#4A15BD"><link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/panel.css">
+</head>
+<body class="app">
+<header class="app-top">
+  <img src="/img/logo-white.svg" alt="encontro.me" class="app-logo"><span class="app-badge">superadmin</span>
+  <span class="spacer"></span><span class="who" id="who"></span>
+  <a class="voltar" href="/admin">Painel de conteúdo</a><a class="voltar" href="/">Ver site</a><a class="sair" id="sair">Sair</a>
+</header>
+<div class="app-wrap">
+  <aside class="app-side"><nav>
+    <a data-view="site" class="active"><span class="ic">🎨</span> Conteúdo do site</a>
+    <a data-view="secoes"><span class="ic">🧩</span> Seções</a>
+    <a data-view="impacto"><span class="ic">📈</span> Números de impacto</a>
+    <a data-view="contas"><span class="ic">🔑</span> Contas da equipe</a>
+    <a data-view="visitas"><span class="ic">👁️</span> Visitas</a>
+    <a data-view="conta"><span class="ic">⚙️</span> Minha conta</a>
+  </nav></aside>
+  <main class="app-main">
+    <section class="view on" id="view-site"><h1>Conteúdo do site</h1><p class="sub">Textos editáveis da home e SEO.</p>
+      <div class="panel"><form id="formSite">
+        <div class="field"><label>Título (SEO / aba)</label><input name="site_titulo"></div>
+        <div class="field"><label>Descrição (SEO)</label><textarea name="site_descricao"></textarea></div>
+        <hr style="border:none;border-top:1px solid #eee;margin:.4rem 0 1rem">
+        <div class="field"><label>Hero · etiqueta</label><input name="hero_eyebrow"></div>
+        <div class="field"><label>Hero · texto fixo</label><input name="hero_fixo" placeholder="Conexões que geram"></div>
+        <div class="field"><label>Hero · palavras que alternam (separadas por vírgula)</label><input name="hero_palavras" placeholder="negócios, parcerias, oportunidades, crescimento"></div>
+        <div class="field"><label>Hero · subtítulo</label><textarea name="hero_sub"></textarea></div>
+        <div class="field"><label>Hero · frase/citação</label><textarea name="hero_quote"></textarea></div>
+        <hr style="border:none;border-top:1px solid #eee;margin:.4rem 0 1rem">
+        <div class="grid2"><div class="field"><label>Premium · título</label><input name="premium_titulo"></div><div class="field"><label>Premium · subtítulo</label><input name="premium_sub"></div></div>
+        <button class="b" type="submit">Salvar conteúdo</button>
+      </form></div>
+    </section>
+
+    <section class="view" id="view-secoes"><h1>Seções</h1><p class="sub">Ligue/desligue blocos da home.</p>
+      <div class="panel"><form id="formSecoes"><div id="togglesBox" class="grid2"></div><button class="b" type="submit" style="margin-top:1rem">Salvar seções</button></form></div>
+    </section>
+
+    <section class="view" id="view-impacto"><h1>Números de impacto</h1><p class="sub">Os contadores da seção "O impacto da comunidade".</p>
+      <div class="panel"><form id="formImpacto">
+        <div class="grid2">
+          <div class="field"><label>Empreendedoras cadastradas</label><input name="impacto_empreendedoras" type="number"></div>
+          <div class="field"><label>Negócios gerados</label><input name="impacto_negocios" type="number"></div>
+          <div class="field"><label>Movimentado (R$ mil)</label><input name="impacto_movimentado" type="number"></div>
+          <div class="field"><label>Escambos realizados</label><input name="impacto_escambos" type="number"></div>
+          <div class="field"><label>Divulgações concluídas</label><input name="impacto_divulgacoes" type="number"></div>
+        </div>
+        <button class="b" type="submit">Salvar números</button>
+      </form></div>
+    </section>
+
+    <section class="view" id="view-contas"><div class="row-between"><div><h1>Contas da equipe</h1><p class="sub">Admins e superadmins.</p></div><button class="b" id="addConta">+ Nova conta</button></div>
+      <div class="panel" id="boxContas"></div>
+    </section>
+
+    <section class="view" id="view-visitas"><h1>Visitas</h1><p class="sub">Contagem própria, sem cookies.</p>
+      <div class="cards" id="visKpis"></div>
+      <div class="panel"><h2>Últimos 30 dias</h2><div id="visDias"></div></div>
+      <div class="panel"><h2>Páginas mais vistas</h2><div id="visPaths"></div></div>
+    </section>
+
+    <section class="view" id="view-conta"><h1>Minha conta</h1><p class="sub">Troque sua senha.</p>
+      <div class="panel" style="max-width:460px"><form id="formSenha">
+        <div class="field"><label>Senha atual</label><input type="password" name="atual" required></div>
+        <div class="field"><label>Nova senha</label><input type="password" name="nova" minlength="6" required></div>
+        <button class="b" type="submit">Trocar senha</button>
+      </form></div>
+    </section>
+  </main>
+</div>
+<script src="/js/app.js"></script>
+<script src="/js/superadmin.js"></script>
+</body>
+</html>
