@@ -20,10 +20,14 @@ function ensureUser({ email, senha, nome, papel, status }) {
   if (!u) { run('INSERT INTO usuarios (nome, email, senha_hash, papel, status) VALUES (?, ?, ?, ?, ?)', nome, e, hashSenha(senha), papel, status); u = get('SELECT * FROM usuarios WHERE email = ?', e); console.log('· usuário', papel, e); }
   return u;
 }
+// Contas demo (senhas fracas conhecidas) só fora de produção. Em produção o dono
+// entra por SUPERADMIN_EMAIL/SUPERADMIN_SENHA; force com SEED_DEMO=1 se precisar.
+const DEMO = process.env.SEED_DEMO === '1' || process.env.NODE_ENV !== 'production';
 const SUPER_EMAIL = (process.env.SUPERADMIN_EMAIL || 'thiagovernetti@gmail.com');
-const SUPER_SENHA = (process.env.SUPERADMIN_SENHA || 'super-local');
-ensureUser({ email: SUPER_EMAIL, senha: SUPER_SENHA, nome: 'Thiago (dono)', papel: 'superadmin', status: 'ativa' });
-ensureUser({ email: 'admin@encontro.me', senha: 'admin-local', nome: 'Gestora da comunidade', papel: 'admin', status: 'ativa' });
+const SUPER_SENHA = process.env.SUPERADMIN_SENHA || (DEMO ? 'super-local' : '');
+if (SUPER_SENHA) ensureUser({ email: SUPER_EMAIL, senha: SUPER_SENHA, nome: 'Thiago (dono)', papel: 'superadmin', status: 'ativa' });
+else console.log('· superadmin: defina SUPERADMIN_EMAIL + SUPERADMIN_SENHA (nenhum dono criado neste boot)');
+if (DEMO) ensureUser({ email: 'admin@encontro.me', senha: 'admin-local', nome: 'Gestora da comunidade', papel: 'admin', status: 'ativa' });
 
 /* ---------- config (defaults só se faltarem) ---------- */
 const DEFAULTS = {
@@ -77,23 +81,24 @@ if (get('SELECT COUNT(*) n FROM participantes').n === 0) {
   PARTS.forEach((p, i) => run(`INSERT INTO participantes (slug,nome,empresa,categoria,cidade,instagram,whatsapp,descricao,beneficio,tone,visivel,ordem) VALUES (?,?,?,?,?,?,?,?,?,?,1,?)`,
     p.slug, p.nome, p.empresa, p.categoria, p.cidade, p.instagram, p.whatsapp, p.descricao, p.beneficio, p.tone, i));
   console.log('· participantes:', PARTS.length);
-  // conta-demo de membro ligada à Lara Moda (para testar a área do membro)
-  const demo = ensureUser({ email: 'lara@encontro.me', senha: 'membro-local', nome: 'Lara Souza', papel: 'membro', status: 'ativa' });
-  run('UPDATE participantes SET usuario_id = ? WHERE slug = ?', demo.id, 'lara-moda');
-  // agenda de exemplo para a conta-demo
+  // agenda de exemplo no perfil da Lara Moda (deixa o agendamento público /agendar/lara-moda vivo)
   run("UPDATE participantes SET agenda_ativa = 1, agenda_dias = '1,2,3,4,5,6', agenda_horarios = '09:00,10:00,11:00,14:00,15:00,16:00', agenda_aviso = 'Confirmo cada horário por WhatsApp. Membros da comunidade têm preço especial. 💜' WHERE slug = 'lara-moda'");
   const laraId = get("SELECT id FROM participantes WHERE slug = 'lara-moda'").id;
   [['Consultoria de estilo', 'Análise de estilo e cartela de cores', 60, 120, 90],
    ['Personal shopper', 'Acompanhamento de compras, por hora', 120, 250, 200],
    ['Ajuste de peça', 'Pequenos ajustes sob medida', 30, 60, null]]
     .forEach((s, i) => run('INSERT INTO servicos (participante_id, nome, descricao, duracao_min, preco, preco_membro, ordem) VALUES (?,?,?,?,?,?,?)', laraId, s[0], s[1], s[2], s[3], s[4], i));
-  console.log('· agenda-demo (Lara): 3 serviços');
-  // escambos de exemplo + 2ª conta de membro, para a visão de comunidade não nascer vazia
-  run("INSERT INTO escambo (usuario_id, ofereco, procuro, status) VALUES (?, 'Consultoria de estilo (1h)', 'Design de identidade visual', 'aberto')", demo.id);
-  const demo2 = ensureUser({ email: 'marina@encontro.me', senha: 'membro-local', nome: 'Marina Lopes', papel: 'membro', status: 'ativa' });
-  run('UPDATE participantes SET usuario_id = ? WHERE slug = ?', demo2.id, 'marina-fotografia');
-  run("INSERT INTO escambo (usuario_id, ofereco, procuro, status) VALUES (?, 'Ensaio de marca (fotos de produto)', 'Gestão de redes sociais', 'aberto')", demo2.id);
-  console.log('· escambos-demo: 2 (Lara, Marina)');
+  console.log('· agenda (Lara): 3 serviços');
+  if (DEMO) {
+    // contas-demo de membro + escambos, para testar a área logada (só fora de produção)
+    const demo = ensureUser({ email: 'lara@encontro.me', senha: 'membro-local', nome: 'Lara Souza', papel: 'membro', status: 'ativa' });
+    run('UPDATE participantes SET usuario_id = ? WHERE slug = ?', demo.id, 'lara-moda');
+    run("INSERT INTO escambo (usuario_id, ofereco, procuro, status) VALUES (?, 'Consultoria de estilo (1h)', 'Design de identidade visual', 'aberto')", demo.id);
+    const demo2 = ensureUser({ email: 'marina@encontro.me', senha: 'membro-local', nome: 'Marina Lopes', papel: 'membro', status: 'ativa' });
+    run('UPDATE participantes SET usuario_id = ? WHERE slug = ?', demo2.id, 'marina-fotografia');
+    run("INSERT INTO escambo (usuario_id, ofereco, procuro, status) VALUES (?, 'Ensaio de marca (fotos de produto)', 'Gestão de redes sociais', 'aberto')", demo2.id);
+    console.log('· escambos-demo: 2 (Lara, Marina)');
+  }
 }
 const partId = slug => (get('SELECT id FROM participantes WHERE slug = ?', slug) || {}).id || null;
 
@@ -190,6 +195,10 @@ if (get('SELECT COUNT(*) n FROM conexoes').n === 0) {
 }
 
 console.log('\nSeed concluído.');
-console.log('  superadmin:', SUPER_EMAIL, '/', SUPER_SENHA === 'super-local' ? 'super-local (defina SUPERADMIN_SENHA)' : '(env)');
-console.log('  admin:      admin@encontro.me / admin-local');
-console.log('  membro:     lara@encontro.me / membro-local');
+if (DEMO) {
+  console.log('  superadmin:', SUPER_EMAIL, '/', SUPER_SENHA === 'super-local' ? 'super-local (defina SUPERADMIN_SENHA)' : '(env)');
+  console.log('  admin:      admin@encontro.me / admin-local');
+  console.log('  membro:     lara@encontro.me / membro-local');
+} else {
+  console.log('  produção: contas demo desativadas. Dono via SUPERADMIN_EMAIL/SUPERADMIN_SENHA.');
+}

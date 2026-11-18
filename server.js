@@ -514,6 +514,9 @@ async function roteador(req, res) {
   const caminho = decodeURIComponent(url.pathname).replace(/\/+$/, '') || '/';
   const partes = caminho.split('/').filter(Boolean);
 
+  // healthcheck (Docker/Dokploy)
+  if (caminho === '/healthz') { res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('ok'); }
+
   // API
   if (partes[0] === 'api') { try { return await api(req, res, url, ['api', ...partes.slice(1)]); } catch (e) { return erro(res, e.status || 500, e.message || 'Erro no servidor'); } }
 

@@ -17,15 +17,15 @@ npm start           # http://localhost:4600
 
 `npm run seed -- --reset` apaga o conteúdo e recria. `npm run dev` roda com `--watch`.
 
-## Papéis e contas (seed)
+## Papéis
 
-| Papel | Acessa | Conta de exemplo |
-|---|---|---|
-| **superadmin** (dono) | `/superadmin` — textos do site, seções, números de impacto, contas da equipe, visitas | `thiagovernetti@gmail.com` / `super-local` |
-| **admin** (gestora) | `/admin` — CRUD de todo conteúdo + moderação + aprovação de membros + leads | `admin@encontro.me` / `admin-local` |
-| **membro** (empreendedora) | `/painel` — perfil, feed, escambo, divulgação, mural | `lara@encontro.me` / `membro-local` |
+| Papel | Acessa |
+|---|---|
+| **superadmin** (dono) | `/superadmin` — textos do site, seções, números de impacto, contas da equipe, visitas |
+| **admin** (gestora) | `/admin` — CRUD de todo conteúdo + moderação + aprovação de membros + leads |
+| **membro** (empreendedora) | `/painel` — perfil, feed, escambo, divulgação, mural |
 
-> Troque as senhas padrão em produção. O superadmin pode ser criado/garantido por env: `SUPERADMIN_EMAIL` + `SUPERADMIN_SENHA`.
+**Contas em desenvolvimento:** fora de produção (`NODE_ENV` ≠ `production`), o `seed.js` cria contas demo com senhas locais (dono `super-local`, admin `admin-local`, membros `membro-local`) só para testar. Em **produção essas contas ficam desativadas**: o dono é criado a partir de `SUPERADMIN_EMAIL` + `SUPERADMIN_SENHA` (variáveis de ambiente), e os demais entram pelo cadastro + aprovação do admin. Para forçar as contas demo mesmo em produção, use `SEED_DEMO=1`.
 
 ## Fluxo da comunidade
 
@@ -54,6 +54,21 @@ npm start           # http://localhost:4600
 | `SUPERADMIN_EMAIL` / `SUPERADMIN_SENHA` | garante o dono no boot |
 | `SEGREDO` | segredo dos tokens (gera um em `data/.segredo` se faltar) |
 
-## Deploy (Railway)
+## Deploy (Docker → Dokploy)
 
-Serviço Node, `engines.node` já fixado em `22.x`. Montar um **volume** para `data/` (banco + uploads sobrevivem a deploy) e definir `DB_PATH=/data/encontrome.sqlite`, `CANONICAL_HOST` e `SUPERADMIN_*`. Cloudflare na frente, como nos outros sites.
+`push` na `main` do repositório **ConjuntaLabs/encontrome** dispara o `.github/workflows/deploy.yml`: build da imagem (`Dockerfile`, Node 22 Alpine, sem deps), push no registry da Magalu Cloud (`:latest` + `:sha-<commit>`) e deploy no Dokploy. O container roda `node seed.js && node server.js` (o seed é idempotente: só preenche o que falta).
+
+No app do Dokploy, configure:
+
+- **Volume** montado em **`/data`** (banco + uploads sobrevivem ao deploy). O container já usa `DATA_DIR=/data`.
+- **Porta** `3000` (o `Dockerfile` expõe e o server lê `PORT`).
+- **Variáveis de ambiente:**
+  - `SUPERADMIN_EMAIL` + `SUPERADMIN_SENHA` — **obrigatórias** (sem elas nenhum dono é criado e não há como logar).
+  - `CANONICAL_HOST=encontro.me` — domínio canônico; sem ele o site fica `noindex`.
+  - `SEGREDO` — segredo dos tokens (recomendado fixar; senão é gerado em `/data/.segredo`).
+
+Cloudflare na frente, como nos outros sites.
+
+### Secrets do CI (repo → Settings → Secrets and variables → Actions)
+
+`MGC_REGISTRY_USERNAME`, `MGC_REGISTRY_PASSWORD`, `DOKPLOY_URL`, `DOKPLOY_APP_ID`, `DOKPLOY_API_KEY`. Sem os `DOKPLOY_*` a imagem é publicada e o deploy é pulado.

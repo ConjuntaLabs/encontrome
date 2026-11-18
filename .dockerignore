@@ -1,0 +1,17 @@
+.git
+.github
+.claude
+node_modules
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite*
+data
+dados
+/*.md
+scripts
+.DS_Store
+Dockerfile
+.dockerignore
